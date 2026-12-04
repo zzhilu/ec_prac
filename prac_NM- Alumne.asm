@@ -174,6 +174,7 @@ printch endp
 ; Variables utilitzades: 
 ; tecla:		Variable on s'emmagatzema el caràcter llegit del teclat
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 getch proc
    push ebp
    mov  ebp, esp
@@ -741,8 +742,8 @@ rotateMatrix proc
         add edi, ebx
         imul edi, 2
 
-        mov ax, [m+esi]
-        mov [mAux+edi], ax
+        mov ax, m[esi]     
+        mov mAux[edi], ax  
 
         add edx, 1
         cmp edx, 4
