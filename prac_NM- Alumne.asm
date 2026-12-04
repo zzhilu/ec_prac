@@ -851,9 +851,80 @@ onePlay proc
 	mov  ebp, esp
 	;Inici codi d'alumne de la rutina
 
+	push eax
 
+	call showMatrix          ; Mostrar el tauler inicial
 
+llegir_tecla:
+	call getch               ; Llegir tecla i guardar-la a [tecla]
+	mov  al, [tecla]
 
+	cmp  al, 'q'             ; Sortir del joc
+	je   opcio_q
+
+	cmp  al, 'i'             ; Amunt (1 rotació + moviment dreta + insertTile + 3 rotacions)
+	je   opcio_i
+
+	cmp  al, 'j'             ; Esquerra (2 rotacions + moviment dreta + insertTile + 2 rotacions)
+	je   opcio_j
+
+	cmp  al, 'k'             ; Avall (3 rotacions + moviment dreta + insertTile + 1 rotació)
+	je   opcio_k
+
+	cmp  al, 'l'             ; Dreta (0 rotacions + moviment dreta + insertTile + 0 rotacions)
+	je   opcio_l
+
+	jmp  llegir_tecla        ; Si no és cap tecla vàlida, tornar a esperar
+
+opcio_q:
+	mov  byte ptr [state], '0'
+	jmp  fi_onePlay
+
+opcio_i:
+	call rotateMatrix
+	call shiftNumbers
+	call addPairs
+	call shiftNumbers
+	call insertTile
+	call rotateMatrix
+	call rotateMatrix
+	call rotateMatrix
+	jmp  actualitzar_tauler
+
+opcio_j:
+	call rotateMatrix
+	call rotateMatrix
+	call shiftNumbers
+	call addPairs
+	call shiftNumbers
+	call insertTile
+	call rotateMatrix
+	call rotateMatrix
+	jmp  actualitzar_tauler
+
+opcio_k:
+	call rotateMatrix
+	call rotateMatrix
+	call rotateMatrix
+	call shiftNumbers
+	call addPairs
+	call shiftNumbers
+	call insertTile
+	call rotateMatrix
+	jmp  actualitzar_tauler
+
+opcio_l:
+	call shiftNumbers
+	call addPairs
+	call shiftNumbers
+	call insertTile
+	jmp  actualitzar_tauler
+
+actualitzar_tauler:
+	call showMatrix          ; Mostrar la matriu actualitzada
+
+fi_onePlay:
+	pop  eax
 
  	;Fi codi d'alumne de la rutina
 	mov esp, ebp
