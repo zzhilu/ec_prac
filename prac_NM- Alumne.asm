@@ -718,7 +718,7 @@ rotateMatrix proc
 	push ebp
 	mov  ebp, esp
 	;Inici codi d'alumne de la rutina
-	   Push_all
+	 Push_all
 
     mov ecx, 0
 
@@ -727,34 +727,27 @@ rotateMatrix proc
 
     bucle_columna_rotate:
 
-        ; Calcular la posicion original
         mov esi, ecx
         imul esi, 4
         add esi, edx
         imul esi, 2
 
-        ; Calcular la nueva fila
         mov edi, edx
 
-        ; Calcular la nueva columna
         mov ebx, 3
         sub ebx, ecx
 
-        ; Calcular la nueva posicion
         imul edi, 4
         add edi, ebx
         imul edi, 2
 
-        ; Copiar el elemento
         mov ax, [m+esi]
         mov [mAux+edi], ax
 
-        ; Siguiente columna
         add edx, 1
         cmp edx, 4
         jl bucle_columna_rotate
 
-        ; Siguiente fila
         add ecx, 1
         cmp ecx, 4
         jl bucle_fila_rotate
