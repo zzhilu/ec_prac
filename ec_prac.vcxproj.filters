@@ -15,18 +15,18 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <MASM Include="prac_NM- Alumne.asm">
+    <ClInclude Include="globals.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <MASM Include="prac_NA - Alumne.asm">
       <Filter>Archivos de recursos</Filter>
     </MASM>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="main_NM.cpp">
+    <ClCompile Include="main_NA.cpp">
       <Filter>Archivos de recursos</Filter>
     </ClCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="globals.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
   </ItemGroup>
 </Project>
