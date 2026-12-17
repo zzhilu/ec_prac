@@ -1134,6 +1134,21 @@ playGame proc
 	 cmp al, '0' 
 	 je fi
 	 call OnePlay
+	 call gameScore
+
+	 ;comprovar si ha guanyat 
+	 call gameWin
+	 mov al, BYTE PTR[state]
+	 cmp al, '3' 
+	 je fi
+
+	 ;comprovar si està bloquejat
+	 call gameBlocked
+	 mov al, BYTE PTR[state]
+	 cmp al, '5'
+	 je fi
+
+	 ;si no, continua jugant
 	 call printMessage_C
 	 jmp bucle
 
