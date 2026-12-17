@@ -19,13 +19,15 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <MASM Include="prac_NM- Alumne.asm" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="main_NM.cpp" />
-  </ItemGroup>
-  <ItemGroup>
     <ClInclude Include="globals.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <MASM Include="prac_NA - Alumne.asm">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </MASM>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main_NA.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>

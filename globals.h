@@ -20,7 +20,7 @@ extern "C" short m[4][4] = {{2,    2,     2,     2},
 extern "C" short mAux[4][4] = { {2,    4,     8,    16},
 							{    32,   64, 1024,    256},
 							{    2,    4,     8,   1024},
-							{    4,    8,     0,    16} };
+							{    4,    8,     0,    32} };
 
 extern "C" char carac;			//Variable on s'emmagatzema el caràcter a imprimir per pantalla
 extern "C" char tecla;			//Variable on s'emmagatzema el caràcter llegit del teclat
@@ -44,5 +44,5 @@ extern "C" int rowInsert;		//Fila on farem la següent inserció d'un 2 per pros
 
 extern "C" int number;			//nombre que estem tractant per imprimir a pantalla
 extern "C" int score;			//puntúació total del joc
-extern "C" char state;			//Indica l'estat del joc (1-5ko
+extern "C" char state;			//Indica l'estat del joc (1-5)
 
