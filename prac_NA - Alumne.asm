@@ -932,7 +932,7 @@ gameBlocked proc
 	
 	Push_all
 
-	;esi=num actual, edi=num compara1, 
+	;esi=num actual
 	mov esi, 0
 
 bucle1:
@@ -946,17 +946,35 @@ bucle1:
 
 bucle2_ini:
      mov esi, 0
-	 mov edi, 2
+
 
 bucle2:
-     cmp esi
-	 cmp edi
+     ;compara si ha revisat tots
+     cmp esi, 32
+	 jge fi_bloquejat
+
      mov ax, WORD PTR[m+esi]
-	 mov dx, WORD PTR[m+edi]
+
+	 mov ebx, esi  ;comprovar si és la ultima de la fila
+	 and ebx, 7
+	 cmp ebx, 6
+	 je vertical
+
+	 mov dx, WORD PTR[m+esi+2] ;horitzontal
+	 cmp ax, dx
+	 je fi_nobloquejat  ;si igual acaba la revisio
+
+vertical:
+     cmp esi, 24
+	 jge seguent
+
+	 mov dx, WORD PTR[m+esi+8]
 	 cmp ax, dx
 	 je fi_nobloquejat
+
+seguent:
 	 add esi, 2
-	 add edi, 2
+	 jmp bucle2
 
 
 fi_bloquejat:
@@ -966,7 +984,6 @@ fi_bloquejat:
 fi_nobloquejat:
 
     Pop_all
-
 
 
  	;Fi codi d'alumne de la rutina
