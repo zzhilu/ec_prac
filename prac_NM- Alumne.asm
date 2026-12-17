@@ -742,7 +742,7 @@ rotateMatrix proc
         add edi, ebx
         imul edi, 2
 
-        mov ax, m[esi]     
+        mov ax, [m+esi]     
         mov mAux[edi], ax  
 
         add edx, 1

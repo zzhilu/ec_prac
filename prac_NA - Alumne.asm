@@ -663,7 +663,16 @@ addPairs proc
 
 	cmp ax,0
 	je nextPair
+
 	add ax,dx
+
+	;Actualitzar la puntuacio
+	mov edx, 0
+	mov dx ,ax
+	add score ,edx
+
+	
+	
 	;guardar la suma en la posicion de la derecha
 	mov WORD PTR [m+esi], ax
 	mov WORD PTR [m+esi-2], 0
@@ -862,7 +871,30 @@ gameWin proc
 	push ebp
 	mov  ebp, esp
 	;Inici codi d'alumne de la rutina
+	   
+    mov esi, 0
 
+    bucleWin:
+        
+        mov ax, m[esi]
+
+        ;Comprovar si es 2048
+        cmp ax, 2048
+        je guanyat
+
+        ;Passar al seguent element
+        add esi, 2
+
+        ;Comprovar si hem recorregut tota la matriu
+        cmp esi, 32
+        jl bucleWin
+
+        jmp fiWin
+
+    guanyat:
+        mov BYTE PTR [state], '3'
+
+    fiWin:
 
 
 
