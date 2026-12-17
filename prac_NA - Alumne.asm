@@ -929,7 +929,43 @@ gameBlocked proc
 	mov  ebp, esp
 	;Inici codi d'alumne de la rutina
 
+	
+	Push_all
 
+	;esi=num actual, edi=num compara1, 
+	mov esi, 0
+
+bucle1:
+     cmp esi, 32
+	 jge bucle2_ini
+     mov ax, WORD PTR[m+esi]
+	 cmp ax, 0
+	 je fi_nobloquejat
+	 add esi, 2
+	 jmp bucle1
+
+bucle2_ini:
+     mov esi, 0
+	 mov edi, 2
+
+bucle2:
+     cmp esi
+	 cmp edi
+     mov ax, WORD PTR[m+esi]
+	 mov dx, WORD PTR[m+edi]
+	 cmp ax, dx
+	 je fi_nobloquejat
+	 add esi, 2
+	 add edi, 2
+
+
+fi_bloquejat:
+     mov al, '5'
+     mov BYTE PTR[state], al
+
+fi_nobloquejat:
+
+    Pop_all
 
 
 
