@@ -872,20 +872,22 @@ gameWin proc
 	mov  ebp, esp
 	;Inici codi d'alumne de la rutina
 	   
+	Push_all
+
     mov esi, 0
 
     bucleWin:
         
         mov ax, m[esi]
 
-        ;Comprovar si es 2048
+        ;Comprovar 
         cmp ax, 2048
         je guanyat
 
-        ;Passar al seguent element
+     
         add esi, 2
 
-        ;Comprovar si hem recorregut tota la matriu
+
         cmp esi, 32
         jl bucleWin
 
@@ -896,11 +898,8 @@ gameWin proc
 
     fiWin:
 
-
-
-
-
  	;Fi codi d'alumne de la rutina
+	Pop_all
 	mov esp, ebp
 	pop ebp
 	ret
