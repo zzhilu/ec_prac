@@ -878,7 +878,7 @@ gameWin proc
 	push ebp
 	mov  ebp, esp
 	;Inici codi d'alumne de la rutina
-	   
+	   Push_all
     mov esi, 0
 
     bucleWin:
@@ -903,10 +903,7 @@ gameWin proc
 
     fiWin:
 
-
-
-
-
+	Pop_all
  	;Fi codi d'alumne de la rutina
 	mov esp, ebp
 	pop ebp
