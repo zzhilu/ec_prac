@@ -321,105 +321,112 @@ showNumber proc
     push ebp
 	mov  ebp, esp
 	;Inici codi d'alumne de la rutina
-	Push_all            ; guardem l'estat dels registres
 
-    ;  Posicionar el cursor a la cel·la (row, col)
-    call showCursor
+	Push_all
 
-    ;  Comprovar si number > 9999
-    mov eax, [number]
-    cmp eax, 9999
-    jle sn_check_zero
-    mov eax, 9999       ; Ajustar a 9999 si supera el limit
-    mov [number], eax
+	call showCursor
 
-sn_check_zero:
-    ; Cas especial: si number == 0, imprimim 4 espais ' '
-    cmp eax, 0
-    jne sn_convert_digits
-    
-    mov byte ptr [carac], ' '
-    call printch
-    call printch
-    call printch
-    call printch
-    jmp sn_end
+	mov  eax, [number]
+	cmp  eax, 99999
+	jle  sn_comprova_zero
+	mov  eax, 99999
+	mov  [number], eax
 
-sn_convert_digits:
-    ; descomposem
-    mov ebx, 10
+sn_comprova_zero:
+	cmp  eax, 0
+	jne  sn_converteix_digits
 
-    ; --- Unidades (Dígito 4) ---
-    xor edx, edx    
-    div ebx          
-    add dl, '0'       
-    push edx           
+	mov  byte ptr [carac], ' '
+	call printch
+	call printch
+	call printch
+	call printch
+	call printch
+	jmp  sn_fi
 
-    ; desenes
-    xor edx, edx
-    div ebx
-    add dl, '0'
-    push edx
+sn_converteix_digits:
+	mov  ebx, 10
 
-    ; centenes
-    xor edx, edx
-    div ebx
-    add dl, '0'
-    push edx
+	; Unitats (1r push -> últim pop)
+	xor  edx, edx
+	div  ebx
+	add  dl, '0'
+	push edx
 
-    ; millars
-    xor edx, edx
-    div ebx
-    add dl, '0'
-    push edx
+	; Desenes
+	xor  edx, edx
+	div  ebx
+	add  dl, '0'
+	push edx
 
-    ; extraiem de la pila i convertim en ' '
-    
-    ; millars
-    pop eax
-    cmp al, '0'
-    jne sn_print_m
-    mov al, ' '         ; Si el millar es '0', convertir a espai ' '
+	; Centenes
+	xor  edx, edx
+	div  ebx
+	add  dl, '0'
+	push edx
 
-sn_print_m:
-    mov [carac], al
-    call printch
+	; Milers
+	xor  edx, edx
+	div  ebx
+	add  dl, '0'
+	push edx
 
-    ;
-    pop eax
-    cmp al, '0'
-    jne sn_print_c
-    ; espai si el millar anterior és espai
-    mov cl, [carac]
-    cmp cl, ' '
-    jne sn_print_c
-    mov al, ' '
+	; Desenes de miler (últim push -> 1r pop)
+	xor  edx, edx
+	div  ebx
+	add  dl, '0'
+	push edx
 
-sn_print_c:
-    mov [carac], al
-    call printch
+	; 1r dígit: desenes de miler
+	pop  eax
+	cmp  al, '0'
+	jne  sn_imprimeix_dm
+	mov  al, ' '
+sn_imprimeix_dm:
+	mov  [carac], al
+	call printch
 
-    ; desenes
-    pop eax
-    cmp al, '0'
-    jne sn_print_d
-    ; convertim a espai si la centena previa es espai
-    mov cl, [carac]
-    cmp cl, ' '
-    jne sn_print_d
-    mov al, ' '
+	; 2n dígit: milers
+	pop  eax
+	cmp  al, '0'
+	jne  sn_imprimeix_m
+	cmp  byte ptr [carac], ' '
+	jne  sn_imprimeix_m
+	mov  al, ' '
+sn_imprimeix_m:
+	mov  [carac], al
+	call printch
 
-sn_print_d:
-    mov [carac], al
-    call printch
+	; 3r dígit: centenes
+	pop  eax
+	cmp  al, '0'
+	jne  sn_imprimeix_c
+	cmp  byte ptr [carac], ' '
+	jne  sn_imprimeix_c
+	mov  al, ' '
+sn_imprimeix_c:
+	mov  [carac], al
+	call printch
 
-    ; unitats
-    pop eax             ; si el num no és zero la unitat es converteix en un espai
-    mov [carac], al
-    call printch
+	; 4t dígit: desenes
+	pop  eax
+	cmp  al, '0'
+	jne  sn_imprimeix_d
+	cmp  byte ptr [carac], ' '
+	jne  sn_imprimeix_d
+	mov  al, ' '
+sn_imprimeix_d:
+	mov  [carac], al
+	call printch
 
-sn_end:
+	; 5è dígit: unitats (sempre es mostra el seu caràcter)
+	pop  eax
+	mov  [carac], al
+	call printch
+
+sn_fi:
 	Pop_all
+
 	;Fi codi d'alumne de la rutina
 	mov esp, ebp
 	pop ebp
@@ -872,22 +879,20 @@ gameWin proc
 	mov  ebp, esp
 	;Inici codi d'alumne de la rutina
 	   
-	Push_all
-
     mov esi, 0
 
     bucleWin:
         
-        mov ax, m[esi]
+        mov ax, [m + esi]
 
-        ;Comprovar 
+        ;Comprovar si es 2048
         cmp ax, 2048
         je guanyat
 
-     
+        ;Passar al seguent element
         add esi, 2
 
-
+        ;Comprovar si hem recorregut tota la matriu
         cmp esi, 32
         jl bucleWin
 
@@ -898,8 +903,11 @@ gameWin proc
 
     fiWin:
 
+
+
+
+
  	;Fi codi d'alumne de la rutina
-	Pop_all
 	mov esp, ebp
 	pop ebp
 	ret
@@ -1130,9 +1138,114 @@ gameScore proc
 	mov  ebp, esp
 	;Inici codi d'alumne de la rutina
 
+	Push_all
 
+	mov  eax, [score]
+	cmp  eax, 99999
+	jle  gs_fixa_numero
+	mov  eax, 99999
 
+gs_fixa_numero:
+	mov  [number], eax
 
+	mov  dword ptr [rowScreen], 18
+	mov  dword ptr [colScreen], 20
+	call gotoxy
+
+	mov  eax, [number]
+	cmp  eax, 0
+	jne  gs_converteix_digits
+
+	mov  byte ptr [carac], ' '
+	call printch
+	call printch
+	call printch
+	call printch
+	call printch
+	jmp  gs_fi
+
+gs_converteix_digits:
+	mov  ebx, 10
+
+	; Unitats
+	xor  edx, edx
+	div  ebx
+	add  dl, '0'
+	push edx
+
+	; Desenes
+	xor  edx, edx
+	div  ebx
+	add  dl, '0'
+	push edx
+
+	; Centenes
+	xor  edx, edx
+	div  ebx
+	add  dl, '0'
+	push edx
+
+	; Milers
+	xor  edx, edx
+	div  ebx
+	add  dl, '0'
+	push edx
+
+	; Desenes de miler
+	xor  edx, edx
+	div  ebx
+	add  dl, '0'
+	push edx
+
+	; Desenes de miler
+	pop  eax
+	cmp  al, '0'
+	jne  gs_imprimeix_dm
+	mov  al, ' '
+gs_imprimeix_dm:
+	mov  [carac], al
+	call printch
+
+	; Milers
+	pop  eax
+	cmp  al, '0'
+	jne  gs_imprimeix_m
+	cmp  byte ptr [carac], ' '
+	jne  gs_imprimeix_m
+	mov  al, ' '
+gs_imprimeix_m:
+	mov  [carac], al
+	call printch
+
+	; Centenes
+	pop  eax
+	cmp  al, '0'
+	jne  gs_imprimeix_c
+	cmp  byte ptr [carac], ' '
+	jne  gs_imprimeix_c
+	mov  al, ' '
+gs_imprimeix_c:
+	mov  [carac], al
+	call printch
+
+	; Desenes
+	pop  eax
+	cmp  al, '0'
+	jne  gs_imprimeix_d
+	cmp  byte ptr [carac], ' '
+	jne  gs_imprimeix_d
+	mov  al, ' '
+gs_imprimeix_d:
+	mov  [carac], al
+	call printch
+
+	; Unitats
+	pop  eax
+	mov  [carac], al
+	call printch
+
+gs_fi:
+	Pop_all
 
 	;Fi codi d'alumne de la rutina
 	mov esp, ebp
